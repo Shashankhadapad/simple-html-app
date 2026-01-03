@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Webpage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        img {
+            max-width: 300px;
+            height: auto;
+            border: 2px solid #ccc;
+            margin: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to My Interactive Webpage</h1>
+    <p>Here's an image I "own" (using a placeholder from a public domain source for demonstration):</p>
+    <img src="https://via.placeholder.com/300x200?text=My+Own+Image" alt="My Own Image">
+    
+    <p>Click the button below for an interactive effect:</p>
+    <button onclick="showMessage()">Click Me!</button>
+    <div id="message"></div>
+
+    <script>
+        function showMessage() {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = 'Hello! You interacted with the page. The image is now highlighted!';
+            messageDiv.style.color = 'green';
+            // Add a simple animation to the image
+            const img = document.querySelector('img');
+            img.style.borderColor = 'red';
+            setTimeout(() => {
+                img.style.borderColor = '#ccc';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
